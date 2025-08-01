@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HINC Servicio Técnico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #ffffff;
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    header {
+      background: #0f2027;
+      text-align: center;
+      padding: 2rem 1rem;
+      animation: slideDown 1s ease-out;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    header img {
+      width: 100px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      color: #ffcc00;
+      animation: fadeIn 2s ease-in;
+    }
+    section {
+      padding: 2rem 1rem;
+      animation: fadeIn 1.5s ease-in;
+    }
+    h2 {
+      border-left: 5px solid #ffcc00;
+      padding-left: 10px;
+      margin-bottom: 1rem;
+    }
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .galeria img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 10px;
+      border: 3px solid #ffcc00;
+      transition: transform 0.3s;
+    }
+    .galeria img:hover {
+      transform: scale(1.05);
+    }
+    .upload-box {
+      margin-top: 1rem;
+    }
+    .upload-box input[type="file"] {
+      display: block;
+      margin-bottom: 1rem;
+      color: #000;
+    }
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+      transition: transform 0.3s ease-in-out;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+    }
+    .admin-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #ff0055;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.3s ease-in-out;
+    }
+    .admin-btn:hover {
+      transform: scale(1.1);
+    }
+    #admin-login {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 20px;
+      background: #ffffff;
+      color: #000;
+      border: 2px solid #ff0055;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    #admin-login input {
+      display: block;
+      width: 220px;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #admin-login button {
+      background: #ff0055;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #logout-btn {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 20px;
+      background: #555;
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    footer {
+      background: #0f2027;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      animation: fadeIn 2s ease-in;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="maii.png.png" alt="Logo HINC" />
+    <h1>HINC SERVICIO TÉCNICO</h1>
+    <p>¿Tenés problemas? ¡Nosotros te ayudamos!</p>
+  </header>
+
+  <section id="servicios">
+    <h2>¿Qué hacemos?</h2>
+    <ul>
+      <li>Reparación de celulares</li>
+      <li>Servicio técnico en el área de sistemas de notebook</li>
+      <li>Cambio de pantalla, batería, pin, etc.</li>
+      <li>Desbloqueos y sistema</li>
+      <li>Limpieza interna y mantenimiento</li>
+    </ul>
+  </section>
+
+  <section id="ubicacion">
+    <h2>¿Dónde estamos?</h2>
+    <p>📍 Pozo Azul - zona centro, sobre cruce de ruta provincial 17 y 20 (En la terminal, local de Leo)</p>
+  </section>
+
+  <section id="galeria">
+    <h2>Trabajos Realizados</h2>
+    <div class="galeria" id="galeria-fotos">
+      <!-- Las fotos se mostrarán aquí -->
+    </div>
+    <div class="upload-box" id="upload-box" style="display: none;">
+      <input type="file" id="fileInput" multiple accept="image/*" />
+    </div>
+  </section>
+
+  <section id="horarios">
+    <h2>Horarios de Atención</h2>
+    <p>Lunes a Viernes: 07:00 a 18:00</p>
+    <p>Sábados: cerrado</p>
+  </section>
+
+  <a class="whatsapp-btn" href="https://wa.me/5493751445528" target="_blank">💬 Hacenos tus consultas y pedí presupuesto</a>
+  <div class="admin-btn" onclick="toggleAdminLogin()">🔐 Admin</div>
+
+  <div id="admin-login">
+    <input type="text" placeholder="Usuario" id="admin-user">
+    <input type="password" placeholder="Contraseña" id="admin-pass">
+    <button onclick="loginAdmin()">Ingresar</button>
+  </div>
+
+  <button id="logout-btn" onclick="logoutAdmin()">Cerrar Sesión</button>
+
+  <footer>
+    <p>© 2025 HINC Servicio Técnico. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    function toggleAdminLogin() {
+      const loginBox = document.getElementById('admin-login');
+      loginBox.style.display = loginBox.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function loginAdmin() {
+      const user = document.getElementById('admin-user').value;
+      const pass = document.getElementById('admin-pass').value;
+      if (user === 'Maitte' && pass === '18081994molly') {
+        alert('Acceso concedido');
+        localStorage.setItem('adminLoggedIn', 'true');
+        updateAdminState();
+      } else {
+        alert('Usuario o contraseña incorrectos');
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem('adminLoggedIn');
+      updateAdminState();
+      alert('Sesión cerrada');
+    }
+
+    function updateAdminState() {
+      const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+      document.getElementById('upload-box').style.display = isLoggedIn ? 'block' : 'none';
+      document.getElementById('logout-btn').style.display = isLoggedIn ? 'block' : 'none';
+      document.getElementById('admin-login').style.display = 'none';
+    }
+
+    window.onload = function () {
+      updateAdminState();
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function (e) {
+      const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+      if (!isLoggedIn) {
+        alert('Debes iniciar sesión para subir imágenes.');
+        return;
+      }
+
+      const galeria = document.getElementById('galeria-fotos');
+      const files = e.target.files;
+      for (let i = 0; i < files.length; i++) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = document.createElement('img');
+          img.src = event.target.result;
+          galeria.appendChild(img);
+        }
+        reader.readAsDataURL(files[i]);
+      }
+    });
+  </script>
+</body>
+</html>
